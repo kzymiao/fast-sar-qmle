@@ -1,0 +1,39 @@
+{
+  "small_data_seconds": 0.0076229998376220465,
+  "large_data_seconds": 0.010791624896228313,
+  "small_fit_differences": {
+    "beta_l2_difference": 2.1683706117126442e-08,
+    "rho_absolute_difference": 3.3993684894761955e-07,
+    "sigma2_absolute_difference": 2.2981015090906e-08,
+    "loglik_absolute_difference": 1.3112610304233385e-06
+  },
+  "large_response_error_bound": 2.2219878542781152e-17,
+  "large_graph": {
+    "n": 10000,
+    "blocks": 20,
+    "within_coefficient": 40.0,
+    "between_coefficient": 4.0,
+    "mean_degree": 5.7228,
+    "max_degree": 18,
+    "isolated_rows": 37,
+    "undirected_edges": 28614,
+    "nnz": 57228,
+    "generation_seconds": 0.006634333170950413,
+    "graph_seconds": 0.006756042130291462,
+    "response_seconds": 0.003532957984134555,
+    "response_method": "neumann_25",
+    "neumann_terms": 25
+  },
+  "large_fit_diagnostics": {
+    "trace_order": 6,
+    "logdet_error_bound": 0.02569121977220419,
+    "average_trace_error_bound": 1.8916423805667015e-06,
+    "trace_resolvent_approximation": 356.8045995949948,
+    "order": 6,
+    "H_nnz": 57228,
+    "H2_nnz": 336767,
+    "H3_nnz": 1903116,
+    "sparse_storage_bytes": 27685344,
+    "computation_seconds": 0.052689458010718226
+  }
+}
