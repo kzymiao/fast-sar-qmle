@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the repository and the associated project report."
+title: "Fast Sparse QMLE for Large Spatial Autoregressive Models"
+type: software
+authors:
+  - family-names: Kong
+    given-names: Ziyi
+version: 0.1.0
+date-released: 2026-12-05

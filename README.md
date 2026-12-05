@@ -1,0 +1,149 @@
+# Fast Sparse QMLE for Large Spatial Autoregressive Models
+
+This project reformulates Gaussian SAR QMLE so that its main computations use
+sparse matrices, quadratic sufficient statistics, and deterministic polynomial
+approximations rather than dense `n x n` inverses and repeated full-data scans.
+
+The model is
+
+\[
+y = \rho W y + X\beta + \varepsilon,
+\qquad
+\varepsilon \sim (0, \sigma^2 I).
+\]
+
+## Main computational ideas
+
+1. **Sparse graph construction**: the block network is generated directly in
+   CSR format without allocating a dense adjacency matrix.
+2. **Matrix-free SAR simulation**: the response is approximated with a fixed
+   Neumann series instead of explicitly solving with a dense inverse.
+3. **Quadratic sufficient statistics**: residual calculations are compressed
+   into small matrices `G`, `h`, and `yy`, so each objective evaluation no
+   longer scans all observations.
+4. **Deterministic sparse trace moments**: traces through order six are obtained
+   from sparse powers through order three.
+5. **Polynomial log-determinant approximation**: the SAR Jacobian is evaluated
+   from the precomputed moments.
+6. **Experimental polynomial inference action**: a cubic Chebyshev
+   approximation is included as a starting point for scalable inference.
+
+## Repository structure
+
+```text
+src/fastsar/        reusable package
+examples/           under-30-minute demonstration
+benchmarks/         runtime, accuracy, and sparse-fill benchmarks
+tests/              regression and numerical validation tests
+docs/               algorithm and project documentation
+report/              final-report outline
+```
+
+## Setup
+
+Python 3.10–3.12 is recommended; the pinned environment was tested with Python 3.11.
+
+```bash
+make setup
+```
+
+This creates `.venv` and installs the package in editable mode.
+
+## Run the tests
+
+```bash
+make test
+```
+
+The tests validate graph structure, Neumann error control, exact sparse trace
+moments, quadratic sufficient statistics, dense-vs-fast QMLE agreement, and the
+polynomial inference action.
+
+## Quick demo
+
+```bash
+make demo
+```
+
+The demo does two things:
+
+- compares exact dense QMLE and fast moment QMLE on a small problem;
+- fits the fast estimator on a larger sparse network.
+
+Outputs are written to `results/demo/`. The default settings are designed to
+finish comfortably within 30 minutes on a laptop.
+
+Custom example:
+
+```bash
+.venv/bin/python examples/quick_demo.py \
+  --n-small 300 \
+  --n-large 10000 \
+  --rho 0.2 \
+  --trace-order 6 \
+  --neumann-terms 25
+```
+
+## Benchmark
+
+```bash
+make benchmark
+make figures
+```
+
+The benchmark reports:
+
+- dense exact versus fast QMLE runtime on small problems;
+- parameter and objective differences;
+- fast-method scaling at larger `n`;
+- sparse-power fill-in for `W`, `H^2`, and `H^3`.
+
+A larger optional benchmark is available with:
+
+```bash
+make benchmark-full
+```
+
+## Minimal API
+
+```python
+from fastsar import FastSARQMLE, simulate_sar
+
+sample = simulate_sar(
+    n=10000,
+    beta=[0.6, 0.6],
+    rho=0.2,
+    seed=123,
+)
+
+fit = FastSARQMLE(trace_order=6).fit(
+    sample.X,
+    sample.y,
+    sample.W,
+)
+
+print(fit.beta)
+print(fit.rho)
+print(fit.sigma2)
+print(fit.diagnostics)
+```
+
+## Scope and limitations
+
+- The six-moment formulas currently assume that `W` is the row normalization
+  of an undirected, unweighted graph.
+- The fast estimator uses a truncated log-determinant series and reports a
+  conservative remainder bound.
+- Sparse powers can fill in. The benchmark records `nnz(H^2)` and `nnz(H^3)`
+  because this is the main memory limitation at very large scale.
+- `DenseSARQMLE` is for small validation problems only.
+- Full sandwich inference is a stretch goal; the current core deliverable is
+  scalable estimation plus numerical validation.
+
+## Reproduce the course-project workflow
+
+```bash
+make all
+```
+
+This runs tests, the quick demo, the default benchmark, and benchmark figures.
