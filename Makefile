@@ -2,7 +2,7 @@ BOOTSTRAP_PYTHON ?= python
 PYTHON ?= .venv/bin/python
 PIP ?= .venv/bin/pip
 
-.PHONY: setup test demo benchmark benchmark-full figures all clean
+.PHONY: setup test demo benchmark benchmark-full inference-benchmark figures all clean
 
 setup:
 	$(BOOTSTRAP_PYTHON) -m venv .venv
@@ -18,6 +18,10 @@ demo:
 
 benchmark:
 	$(PYTHON) benchmarks/benchmark_qmle.py
+
+inference-benchmark:
+	$(PYTHON) benchmarks/benchmark_inference.py --repeats 100
+	$(PYTHON) benchmarks/plot_inference_results.py
 
 benchmark-full:
 	$(PYTHON) benchmarks/benchmark_qmle.py \
