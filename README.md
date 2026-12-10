@@ -49,6 +49,19 @@ make setup
 
 This creates `.venv` and installs the package in editable mode.
 
+
+## Inference
+
+The project includes exact dense sandwich inference for small validation problems and a scalable polynomial approximation for large sparse problems.
+
+The inference benchmark compares Bias, RMSE, standard errors, 95% coverage, and end-to-end runtime under identical simulated data.
+
+Run:
+
+```bash
+make inference-benchmark
+```
+
 ## Run the tests
 
 ```bash
@@ -137,8 +150,6 @@ print(fit.diagnostics)
 - Sparse powers can fill in. The benchmark records `nnz(H^2)` and `nnz(H^3)`
   because this is the main memory limitation at very large scale.
 - `DenseSARQMLE` is for small validation problems only.
-- Full sandwich inference is a stretch goal; the current core deliverable is
-  scalable estimation plus numerical validation.
 
 ## Reproduce the course-project workflow
 
