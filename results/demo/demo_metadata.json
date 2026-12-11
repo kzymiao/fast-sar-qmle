@@ -1,6 +1,6 @@
 {
-  "small_data_seconds": 0.0076229998376220465,
-  "large_data_seconds": 0.010791624896228313,
+  "small_data_seconds": 0.010757749900221825,
+  "large_data_seconds": 0.015498250024393201,
   "small_fit_differences": {
     "beta_l2_difference": 2.1683706117126442e-08,
     "rho_absolute_difference": 3.3993684894761955e-07,
@@ -18,9 +18,9 @@
     "isolated_rows": 37,
     "undirected_edges": 28614,
     "nnz": 57228,
-    "generation_seconds": 0.006634333170950413,
-    "graph_seconds": 0.006756042130291462,
-    "response_seconds": 0.003532957984134555,
+    "generation_seconds": 0.004339874954894185,
+    "graph_seconds": 0.004410000052303076,
+    "response_seconds": 0.005568667082116008,
     "response_method": "neumann_25",
     "neumann_terms": 25
   },
@@ -34,6 +34,6 @@
     "H2_nnz": 336767,
     "H3_nnz": 1903116,
     "sparse_storage_bytes": 27685344,
-    "computation_seconds": 0.052689458010718226
+    "computation_seconds": 0.08496229187585413
   }
 }

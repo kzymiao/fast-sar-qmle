@@ -25,8 +25,9 @@ y = \rho W y + X\beta + \varepsilon,
    from sparse powers through order three.
 5. **Polynomial log-determinant approximation**: the SAR Jacobian is evaluated
    from the precomputed moments.
-6. **Experimental polynomial inference action**: a cubic Chebyshev
-   approximation is included as a starting point for scalable inference.
+6. **Scalable polynomial inference**: exact dense sandwich inference is used
+   for small validation problems, while a cubic Chebyshev approximation and
+   blocked sparse computation provide the fast inference path.
 
 ## Repository structure
 
@@ -36,7 +37,7 @@ examples/           under-30-minute demonstration
 benchmarks/         runtime, accuracy, and sparse-fill benchmarks
 tests/              regression and numerical validation tests
 docs/               algorithm and project documentation
-report/              final-report outline
+report/              final project report
 ```
 
 ## Setup
@@ -68,9 +69,10 @@ make inference-benchmark
 make test
 ```
 
-The tests validate graph structure, Neumann error control, exact sparse trace
-moments, quadratic sufficient statistics, dense-vs-fast QMLE agreement, and the
-polynomial inference action.
+The tests validate graph structure, Neumann error control, sparse trace
+moments, quadratic sufficient statistics, dense-vs-fast QMLE agreement,
+and exact-vs-fast inference agreement.
+
 
 ## Quick demo
 
@@ -117,6 +119,60 @@ A larger optional benchmark is available with:
 make benchmark-full
 ```
 
+### Reproduce the estimation results in the final report
+
+```bash
+.venv/bin/python benchmarks/benchmark_qmle.py \
+  --exact-sizes 100,200,400,800 \
+  --fast-sizes 1000,5000,10000,20000 \
+  --repeats 60 \
+  --blocks 20 \
+  --rho 0.2 \
+  --trace-order 6 \
+  --neumann-terms 25 \
+  --seed 2027 \
+  --output results/benchmark/benchmark.csv
+```
+```bash
+make figures
+```
+
+To reproduce the 500-repetition inference results reported in the final report:
+
+```bash
+.venv/bin/python benchmarks/benchmark_inference.py \
+  --sizes 100,200,400,800 \
+  --repeats 500 \
+  --blocks 20 \
+  --rho 0.2 \
+  --output results/benchmark/inference_benchmark.csv
+
+.venv/bin/python benchmarks/plot_inference_results.py
+```
+
+
+
+## Approximation-order sensitivity
+
+The log-determinant approximation uses low-order trace moments.
+A sensitivity experiment compares approximation orders 2, 4, and 6
+under both moderate and stronger spatial dependence.
+
+Run:
+
+```bash
+.venv/bin/python benchmarks/benchmark_trace_order.py \
+  --sizes 200,400,800 \
+  --orders 2,4,6 \
+  --rhos 0.2,0.5 \
+  --repeats 100
+```
+
+
+The results show that increasing the order sharply reduces
+log-determinant and parameter approximation errors, while runtime
+changes very little. Order 6 is therefore used as the default.
+
 ## Minimal API
 
 ```python
@@ -151,10 +207,27 @@ print(fit.diagnostics)
   because this is the main memory limitation at very large scale.
 - `DenseSARQMLE` is for small validation problems only.
 
-## Reproduce the course-project workflow
+
+## Quick project workflow
 
 ```bash
 make all
 ```
-
 This runs tests, the quick demo, the default benchmark, and benchmark figures.
+
+To reproduce all results reported in the final report, run:
+
+```bash
+make report-results
+```
+
+## Key results
+
+- On small problems, fast QMLE closely matches dense exact QMLE.
+- In a 500-replicate inference experiment, Bias, RMSE, standard errors,
+  and 95% coverage are nearly identical between exact and fast methods.
+- At n=800, end-to-end estimation plus inference is about 8.6x faster.
+- Approximation order 6 substantially improves accuracy over orders 2 and 4,
+  especially when rho=0.5, with almost no additional fitting time.
+- The research implementation using the same computational ideas has been
+  used for network experiments with sample sizes up to 500,000.

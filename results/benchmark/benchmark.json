@@ -11,7 +11,7 @@
     10000,
     20000
   ],
-  "repeats": 5,
+  "repeats": 60,
   "blocks": 20,
   "rho": 0.2,
   "beta": [
@@ -20,6 +20,6 @@
   ],
   "trace_order": 6,
   "neumann_terms": 25,
-  "seed": 2026,
+  "seed": 2027,
   "output": "results/benchmark/benchmark.csv"
 }
