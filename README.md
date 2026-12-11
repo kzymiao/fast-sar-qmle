@@ -76,28 +76,18 @@ and exact-vs-fast inference agreement.
 
 ## Quick demo
 
+Run:
+
 ```bash
 make demo
 ```
-
-The demo does two things:
-
-- compares exact dense QMLE and fast moment QMLE on a small problem;
-- fits the fast estimator on a larger sparse network.
-
-Outputs are written to `results/demo/`. The default settings are designed to
-finish comfortably within 30 minutes on a laptop.
-
-Custom example:
-
-```bash
-.venv/bin/python examples/quick_demo.py \
-  --n-small 300 \
-  --n-large 10000 \
-  --rho 0.2 \
-  --trace-order 6 \
-  --neumann-terms 25
-```
+The demo illustrates the main improvement of the project in two steps:
+- on a small problem (n=300), it compares dense exact QMLE with the fast QMLE in parameter estimates and fitting time;
+- on a larger sparse problem (n=10,000), it runs the fast method to demonstrate scalability. The demo prints parameter differences, fitting times, and speedup, and saves:
+ `results/demo/demo_summary.csv`
+ `results/demo/demo.png`
+ 
+The default demo finishes comfortably within 30 minutes on a laptop.
 
 ## Benchmark
 

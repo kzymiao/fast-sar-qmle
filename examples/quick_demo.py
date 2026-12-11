@@ -171,65 +171,88 @@ summary.to_csv(
 
 
 # ------------------------------------------------------------
-# 4. Simple figure
+# 4. Demo figure
 # ------------------------------------------------------------
 
-labels = [
-    "beta1",
-    "beta2",
-    "rho",
-]
-
+labels = ["beta1", "beta2", "rho"]
 truth = np.r_[BETA, RHO]
 
+fig, axes = plt.subplots(
+    1,
+    2,
+    figsize=(9, 3.5),
+)
+
+# Left: parameter estimates
 x = np.arange(3)
 width = 0.25
 
-fig, ax = plt.subplots(
-    figsize=(6, 4)
-)
-
-ax.bar(
+axes[0].bar(
     x - width,
     truth,
     width,
     label="truth",
 )
 
-ax.bar(
+axes[0].bar(
     x,
     exact_fit.theta,
     width,
     label="dense exact",
 )
 
-ax.bar(
+axes[0].bar(
     x + width,
     fast_fit.theta,
     width,
     label="fast",
 )
 
-ax.set_xticks(
+axes[0].set_xticks(
     x,
     labels,
 )
 
-ax.set_ylabel(
-    "Parameter value"
+axes[0].set_title(
+    "Small-problem validation"
 )
 
-ax.set_title(
-    "Small-problem exact vs fast QMLE"
+axes[0].legend(
+    fontsize=8
 )
 
-ax.legend()
+# Right: computation time
+timing_labels = [
+    "dense exact\nn=300",
+    "fast\nn=300",
+    "fast\nn=10,000",
+]
+
+axes[1].bar(
+    timing_labels,
+    [
+        exact_time,
+        fast_time,
+        large_time,
+    ],
+)
+
+axes[1].set_yscale("log")
+
+axes[1].set_ylabel(
+    "Fit time (seconds, log scale)"
+)
+
+axes[1].set_title(
+    "QMLE computation time"
+)
 
 fig.tight_layout()
 
 fig.savefig(
     OUTPUT_DIR / "demo.png",
     dpi=200,
+    bbox_inches="tight",
 )
 
 plt.close(fig)
