@@ -37,8 +37,3 @@ combines:
 - deterministic trace moments through order six;
 - a truncated log-determinant series;
 - optional polynomial actions for scalable inference.
-
-The final report should distinguish clearly between established ideas from the
-literature and the project's contribution: a clean Python integration,
-validation against exact dense QMLE, error diagnostics, and reproducible
-runtime/memory benchmarks.
